@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FORGE | كوتش</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0a0a0c;color:#fff;font-family:'Cairo',sans-serif;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;display:block}
+#bg{position:fixed;inset:0;z-index:0}
+#grain{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+#vig{position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55) 100%)}
+.big{position:fixed;left:50%;top:50%;z-index:0;font-family:'Anton',sans-serif;white-space:nowrap;
+ font-size:min(34vw,50vh);line-height:1;letter-spacing:.02em;direction:ltr;pointer-events:none;will-change:transform,opacity;color:rgba(255,255,255,.1)}
+nav{position:fixed;top:0;inset-inline:0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:20px 26px;direction:ltr}
+nav .logo{font-family:'Anton';letter-spacing:.2em;font-size:18px}
+nav .cta{font-weight:700;font-size:13px;border:1px solid currentColor;border-radius:99px;padding:9px 18px;text-decoration:none;color:inherit;direction:rtl;backdrop-filter:blur(8px)}
+#prog{position:fixed;top:0;left:0;height:3px;background:#fff;z-index:7;width:0;mix-blend-mode:difference}
+main{position:relative;z-index:5;height:760vh}
+.ch{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;padding:0 26px 11vh;pointer-events:none;opacity:0;will-change:transform,opacity}
+.ch.right{align-items:flex-start}
+.ch.left{align-items:flex-end}
+.ch .k{font-size:12px;letter-spacing:.3em;opacity:.7;margin-bottom:10px;font-family:'Anton',sans-serif;direction:ltr}
+.ch h2{font-weight:900;font-size:clamp(34px,7vw,92px);line-height:1.12;max-width:14ch}
+.ch p{margin-top:14px;font-size:clamp(15px,1.6vw,20px);line-height:1.8;max-width:30ch;opacity:.82}
+.stats{display:flex;gap:30px;margin-top:22px;direction:rtl}
+.stats b{display:block;font-family:'Anton';font-size:clamp(30px,5vw,56px);font-weight:400;line-height:1}
+.stats span{font-size:13px;opacity:.7}
+.btn{pointer-events:auto;display:inline-block;margin-top:24px;background:#fff;color:#111;padding:15px 34px;border-radius:99px;font-weight:900;font-size:17px;text-decoration:none}
+.sw{position:fixed;z-index:6;bottom:4.5vh;left:50%;transform:translateX(-50%);display:flex;gap:14px;opacity:0;transition:opacity .4s;direction:ltr}
+.sw i{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.5);cursor:pointer;display:block}
+.sw i.on{outline:2px solid #fff;outline-offset:3px}
+.hint{position:fixed;z-index:6;bottom:3.5vh;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.3em;opacity:.7;font-family:'Anton';direction:ltr;transition:opacity .4s}
+.hint:after{content:"";display:block;width:1px;height:34px;background:#fff;margin:8px auto 0;animation:dr 1.6s infinite}
+@keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(min-width:800px){.ch{padding:0 7vw 14vh}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="bg"></div>
+<div class="big" id="b0">FORGE</div>
+<div class="big" id="b1">POWER</div>
+<div class="big" id="b2">FOCUS</div>
+<div class="big" id="b3">RESULTS</div>
+<div class="big" id="b4">START</div>
+<canvas id="gl"></canvas>
+<div id="vig"></div><div id="grain"></div>
+<nav><span class="logo">FORGE</span><a class="cta" href="#">احجز مكانك</a></nav>
+
+<section class="ch right" id="c0">
+ <div class="k">PERSONAL COACHING</div>
+ <h2>جسمك بيتصنع<br>مش بيتولد</h2>
+ <p>كوتش شخصي، خطة على مقاسك، ومتابعة لحد ما توصل.</p>
+</section>
+<section class="ch left" id="c1">
+ <div class="k">01 / METHOD</div>
+ <h2>تمرين مدروس<br>مش عشوائي</h2>
+ <p>كل ست وكل ريب ليه سبب. بنبني القوة خطوة بخطوة.</p>
+</section>
+<section class="ch right" id="c2">
+ <div class="k">02 / NUTRITION</div>
+ <h2>أكل بسيط<br>نتيجة حقيقية</h2>
+ <p>نظام غذائي من أكلك أنت، من غير حرمان ومن غير تعقيد.</p>
+</section>
+<section class="ch left" id="c3">
+ <div class="k">03 / PROOF</div>
+ <h2>أرقام<br>مش كلام</h2>
+ <div class="stats"><div><b data-n="250">0</b><span>متدرب</span></div><div><b data-n="12">0</b><span>أسبوع تحول</span></div><div><b data-n="5">0</b><span>سنين خبرة</span></div></div>
+</section>
+<section class="ch right" id="c4">
+ <div class="k">YOUR TURN</div>
+ <h2>ابدأ النهاردة</h2>
+ <p>مكان محدود كل شهر. كلمني واتساب وابدأ أول أسبوع.</p>
+ <a class="btn" href="#">كلمني على واتساب</a>
+</section>
+<div class="sw" id="sw"></div>
+<div class="hint" id="hint">SCROLL</div>
+<main></main>
+
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'https://unpkg.com/three@0.160.0/examples/jsm/environments/RoomEnvironment.js';
+
+const CAP = new URLSearchParams(location.search).has('capture');
+const cv = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:CAP});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = false;
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer);
+scene.environment = pm.fromScene(new RoomEnvironment(),0.04).texture;
+const cam = new THREE.PerspectiveCamera(32,1,0.1,100);
+
+// ---- kettlebell ----
+const kb = new THREE.Group(); scene.add(kb);
+const mat = new THREE.MeshPhysicalMaterial({color:0x111111,metalness:.85,roughness:.32,clearcoat:.6,clearcoatRoughness:.25});
+const prof=[];
+for(let i=0;i<=40;i++){const a=i/40*Math.PI; // half circle profile, flatten bottom
+  let x=Math.sin(a)*1.0, y=-Math.cos(a)*1.0; if(y<-0.82) y=-0.82+(y+0.82)*0.05; prof.push(new THREE.Vector2(Math.max(x,0.0001),y));}
+const body = new THREE.Mesh(new THREE.LatheGeometry(prof,96),mat); body.scale.set(1,0.98,1); kb.add(body);
+const hp = new THREE.CatmullRomCurve3([
+ new THREE.Vector3(-.62,.62,0),new THREE.Vector3(-.74,1.12,0),new THREE.Vector3(-.5,1.55,0),new THREE.Vector3(0,1.68,0),
+ new THREE.Vector3(.5,1.55,0),new THREE.Vector3(.74,1.12,0),new THREE.Vector3(.62,.62,0)],false,'catmullrom',.5);
+const handle = new THREE.Mesh(new THREE.TubeGeometry(hp,120,.15,32,false),mat); kb.add(handle);
+// logo plate
+const lc=document.createElement('canvas');lc.width=lc.height=512;const g=lc.getContext('2d');
+g.fillStyle='#fff';g.font='320px Anton, Impact, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('F',256,270);
+g.strokeStyle='#fff';g.lineWidth=14;g.beginPath();g.arc(256,256,225,0,7);g.stroke();
+const lt=new THREE.CanvasTexture(lc);
+const logo=new THREE.Mesh(new THREE.SphereGeometry(1.004,64,64,Math.PI/2-.42,.84,Math.PI/2-.42,.84),
+  new THREE.MeshStandardMaterial({color:0xffffff,metalness:.9,roughness:.3,alphaMap:lt,transparent:true,opacity:.85,depthWrite:false}));
+logo.position.y=-0.02; kb.add(logo);
+kb.scale.setScalar(1);
+// ground disc and ring
+const ring = new THREE.Mesh(new THREE.TorusGeometry(2.1,.012,8,160),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.5}));
+ring.rotation.x=Math.PI/2.15; scene.add(ring);
+const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.8,.006,8,160),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.25}));
+ring2.rotation.x=Math.PI/2.3; ring2.rotation.y=.3; scene.add(ring2);
+// shadow blob
+const sc=document.createElement('canvas');sc.width=sc.height=256;const sg=sc.getContext('2d');
+const gr=sg.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(0,0,0,.75)');gr.addColorStop(1,'rgba(0,0,0,0)');sg.fillStyle=gr;sg.fillRect(0,0,256,256);
+const shadow=new THREE.Mesh(new THREE.PlaneGeometry(3.6,3.6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));
+shadow.rotation.x=-Math.PI/2; scene.add(shadow);
+// particles
+const N=500,pp=new Float32Array(N*3);for(let i=0;i<N;i++){pp[i*3]=(Math.random()-.5)*14;pp[i*3+1]=(Math.random()-.5)*10;pp[i*3+2]=(Math.random()-.5)*8-1}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.025,color:0xffffff,transparent:true,opacity:.5,depthWrite:false}));scene.add(pts);
+// lights
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(3,4,5);scene.add(key);
+const rim=new THREE.DirectionalLight(0xffffff,3);rim.position.set(-4,2,-3);scene.add(rim);
+
+// ---- chapters ----
+const C=(h)=>new THREE.Color(h);
+const chap=[
+ {bg:['#0b0b0d','#1a0c0c'],obj:'#161616',rim:'#ff3b2f',word:'b0',text:'c0',pos:[-1.0,-0.1,0],rot:[0.15,0,0],s:1.0,cam:[0,0.4,9.5],tc:'#fff'},
+ {bg:['#3a0f08','#120504'],obj:'#d11f10',rim:'#ffb199',word:'b1',text:'c1',pos:[.9,-.05,0],rot:[0.25,Math.PI*1.2,.12],s:1.15,cam:[0,0.3,8.2],tc:'#fff'},
+ {bg:['#0e1a26','#05090d'],obj:'#8fa3b5',rim:'#6fc3ff',word:'b2',text:'c2',pos:[-.9,.1,0],rot:[-.2,Math.PI*2.5,-.15],s:1.05,cam:[0.6,0.8,8.6],tc:'#fff'},
+ {bg:['#3b2a06','#120c02'],obj:'#d8a526',rim:'#fff0b0',word:'b3',text:'c3',pos:[.85,-.1,0],rot:[.1,Math.PI*4,.1],s:1.2,cam:[-0.4,0.2,8.0],tc:'#fff'},
+ {bg:['#efe8dc','#cfc4b2'],obj:'#161616',rim:'#ffffff',word:'b4',text:'c4',pos:[-.95,-.2,0],rot:[.12,Math.PI*5.6,0],s:1.1,cam:[0,0.5,9.2],tc:'#111'}
+];
+const sw=document.getElementById('sw');
+const swc=['#161616','#d11f10','#8fa3b5','#d8a526','#f2f2f2'];
+let override=null;
+swc.forEach((c,i)=>{const e=document.createElement('i');e.style.background=c;e.onclick=()=>{override=i==override?null:i;sync()};sw.appendChild(e)});
+function sync(){[...sw.children].forEach((e,i)=>e.classList.toggle('on',i===override))}
+const sm=t=>t*t*(3-2*t);
+const L=(a,b,t)=>a+(b-a)*t;
+const lv=(a,b,t)=>a.map((v,i)=>L(v,b[i],t));
+const elB=[...Array(5)].map((_,i)=>document.getElementById('b'+i));
+const elC=[...Array(5)].map((_,i)=>document.getElementById('c'+i));
+const bgEl=document.getElementById('bg'),prog=document.getElementById('prog'),hint=document.getElementById('hint'),nav=document.querySelector('nav');
+const stats=[...document.querySelectorAll('[data-n]')];
+let mx=0,my=0,smx=0,smy=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+
+let P=0,tgt=0;
+function scrollP(){const m=document.documentElement.scrollHeight-innerHeight;return m>0?scrollY/m:0}
+addEventListener('scroll',()=>{tgt=scrollP()});
+
+function frame(p,t){
+  const N1=chap.length-1, x=p*N1, i=Math.min(Math.floor(x),N1-1), f=sm(x-i), a=chap[i], b=chap[i+1];
+  const narrow=cam.aspect<0.9;
+  // background
+  const c1=C(a.bg[0]).lerp(C(b.bg[0]),f), c2=C(a.bg[1]).lerp(C(b.bg[1]),f);
+  bgEl.style.background=`radial-gradient(ellipse at 50% 40%, #${c1.getHexString()} 0%, #${c2.getHexString()} 100%)`;
+  // object
+  const pos=lv(a.pos,b.pos,f), rot=lv(a.rot,b.rot,f), s=L(a.s,b.s,f);
+  const k=narrow?0.0:1.75; // on phones keep centered
+  kb.position.set(pos[0]*k,pos[1]+(narrow?.55:0)+Math.sin(t*1.2)*.05,pos[2]);
+  kb.rotation.set(rot[0]+smy*.25,rot[1]+t*.15+smx*.5,rot[2]);
+  kb.scale.setScalar(s*(narrow?.85:.82)*(1+Math.sin(f*Math.PI)*.12));
+  const co=override!=null?C(swc[override]):C(a.obj).lerp(C(b.obj),f);
+  mat.color.lerp(co,.2); if(CAP) mat.color.copy(co);
+  const rc=C(a.rim).lerp(C(b.rim),f); rim.color.copy(rc);
+  shadow.position.set(kb.position.x,-1.55,0); shadow.scale.setScalar(s*(1-Math.sin(f*Math.PI)*.1));
+  ring.position.set(kb.position.x,-1.45,0); ring.rotation.z=t*.3+p*6; ring.material.color.copy(rc);
+  ring.scale.setScalar(1+f*.0+Math.sin(p*20)*.03);
+  ring2.position.copy(ring.position); ring2.rotation.z=-t*.2; ring2.material.color.copy(rc);
+  const cp=lv(a.cam,b.cam,f); cam.position.set(cp[0]+smx*.6,cp[1]-smy*.4,cp[2]*(narrow?1.28:.86)); cam.lookAt(0,kb.position.y*.5+.1,0);
+  pts.rotation.y=t*.02+p*1.5; pts.position.y=p*-2; pts.material.color.copy(rc);
+  // text colours (finale is light)
+  const dark=p>0.86; const tc=dark?'#111':'#fff';
+  document.body.style.color=tc; prog.style.background=tc;
+  ring.material.opacity=dark?.35:.5;
+  // big words
+  for(let j=0;j<5;j++){
+    const d=x-j, ad=Math.abs(d); const op=Math.max(0,1-ad*1.4);
+    const e=elB[j]; e.style.opacity=op;
+    e.style.transform=`translate(-50%,-50%) translateX(${-d*40}vw) scale(${1+ad*.25})`;
+    e.style.color=dark&&j==4?'rgba(0,0,0,.09)':'rgba(255,255,255,.1)';
+    if(j==4) e.style.color=`rgba(${dark?'0,0,0':'255,255,255'},.1)`;
+    const tt=elC[j]; const o2=Math.max(0,1-ad*3.2);
+    tt.style.opacity=o2; tt.style.transform=`translateY(${d*60}px)`;
+    tt.style.visibility=o2>0.01?'visible':'hidden';
+  }
+  // counters
+  const cc=Math.max(0,Math.min(1,(1-Math.abs(x-3)*3)));
+  stats.forEach(e=>e.textContent=Math.round(+e.dataset.n*Math.min(1,cc*1.4)));
+  sw.style.opacity=(p>0.12&&p<0.95)?1:0; hint.style.opacity=p<0.03?.7:0;
+  nav.style.color=tc;
+  renderer.render(scene,cam);
+}
+window.__frame=(p,t)=>{smx=0;smy=0;frame(p,t)};
+if(!CAP){
+  let t0=performance.now();
+  (function loop(){requestAnimationFrame(loop);const t=(performance.now()-t0)/1000;P+=(tgt-P)*0.07;smx+=(mx-smx)*.05;smy+=(my-smy)*.05;frame(P,t)})();
+  tgt=scrollP();P=tgt;
+}
+window.__ready=true;
+</script>
+</body>
+</html>
